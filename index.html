@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Weekly Weather Report</h1>
+
+<input type="text" id="city" placeholder="Enter City Name">
+
+<button onclick="searchWeather()">Search</button>
+
+</div>
+
+<script>
+
+function searchWeather(){
+
+let city = document.getElementById("city").value;
+
+if(city==""){
+alert("Enter city name");
+return;
+}
+
+window.location.href="weather.html?city="+city;
+
+}
+
+</script>
+
+</body>
+</html>

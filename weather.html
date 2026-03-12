@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>7 Day Weather Report</h1>
+
+<h2 id="cityName"></h2>
+
+<div id="weatherData"></div>
+
+</div>
+
+<script>
+
+const apiKey="a0a8d30437278d60087f51256a51fabf";
+
+const params=new URLSearchParams(window.location.search);
+const city=params.get("city");
+
+document.getElementById("cityName").innerText="City: "+city;
+
+async function getWeather(){
+
+const url=`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric`;
+
+const response=await fetch(url);
+const data=await response.json();
+
+let output="";
+
+for(let i=0;i<7;i++){
+
+output+=`
+<div class="card">
+Day ${i+1}<br>
+Temp: ${data.list[i].main.temp}°C<br>
+Weather: ${data.list[i].weather[0].description}
+</div>
+`;
+
+}
+
+document.getElementById("weatherData").innerHTML=output;
+
+}
+
+getWeather();
+
+</script>
+
+</body>
+</html>
